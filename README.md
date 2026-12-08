@@ -1,11 +1,9 @@
 # Site de l'Organisation des Golems inclusifs
 
-Site statique d'une seule page (`index.html`) présentant les statuts de l'association.
+Site statique d'une seule page (`index.html`) présentant les statuts de l'association et le procès-verbal de l'assemblée générale constitutive.
 Aucune dépendance, aucun build : il suffit de servir le fichier avec nginx.
 
 ## Installation avec nginx
-
-Exemples donnés pour Debian/Ubuntu. Adapter le nom de domaine (`golems.example.org`) à votre cas.
 
 ### 1. Installer nginx
 
@@ -22,18 +20,15 @@ sudo cp index.html /var/www/orgi/
 sudo chown -R www-data:www-data /var/www/orgi
 ```
 
-> Seul `index.html` est nécessaire. Ne pas copier `status_signed.pdf` dans le
-> dossier web sauf si vous voulez publier les signatures.
-
 ### 3. Configurer nginx
 
 Créer `/etc/nginx/sites-available/orgi` :
 
 ```nginx
 server {
-    listen 80;
-    listen [::]:80;
-    server_name golems.example.org;
+    listen 8100;
+    listen [::]:8100;
+    server_name golems.fr;
 
     root /var/www/orgi;
     index index.html;
